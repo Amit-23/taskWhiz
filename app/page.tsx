@@ -16,10 +16,10 @@ const page = () => {
 
     const handleDelete = (id:string) => {
 
-      const newTasks = tasks.filter((task:Task) => task.id !== id);
-      setTasks(newTasks);
+     
+      setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
 
-      console.log(id)
+      
         
     }
 
