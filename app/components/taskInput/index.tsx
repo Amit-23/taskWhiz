@@ -1,11 +1,31 @@
-import React from 'react'
+import { Task} from '@/app/types/task';
+import React, { useState } from 'react'
 
-const index = () => {
+type props = {
+  onAddTask:(task:Task) => void;
+}
+
+const TaskInput = ({onAddTask}:props) => {
+
+  const handleAdd = () => {
+    const task:Task = {
+      id:Date.now().toString(),
+      title:input,
+      completed:false
+    };
+
+    onAddTask(task);
+    setInput("");
+      
+  }
+
+  const [input,setInput] = useState<string>("");
   return (
     <div>
-      <h1>Task Input</h1>
+        <input type="text" placeholder='Enter a new task...' value={input} onChange={(e) => setInput(e.target.value)} /> <span><button onClick={handleAdd} >Add task</button></span>
+       
     </div>
   )
 }
 
-export default index
+export default TaskInput;
