@@ -1,12 +1,9 @@
 import React from 'react'
 
-const index = () => {
+const Header = () => {
   return (
-    <div>
-        <h1>Header</h1>
-      
-    </div>
-  )
+    <h1>Task Manager</h1>
+  )   
 }
 
-export default index
+export default Header;
